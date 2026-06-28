@@ -21,6 +21,12 @@ export type MagiUiTextConfig = {
     repositoryLabel: string;
     repositoryValue: string;
   };
+  commandMenu: {
+    helpCommand: string;
+    newCommand: string;
+    helpResponse: string;
+  };
+  responseFooter: string;
   systemMessages: {
     standbyMotion: string;
     unexpectedErrorMessage: string;
@@ -126,6 +132,12 @@ export const magiTextConfig: MagiUiTextConfig = {
     repositoryLabel: 'Repository',
     repositoryValue: 'local workspace / magi-test',
   },
+  commandMenu: {
+    helpCommand: '/help',
+    newCommand: '/new',
+    helpResponse: 'COMMAND MENU\n/new - Clear the current conversation and start a new one.',
+  },
+  responseFooter: 'AI generated content has no real-world significance.',
   systemMessages: {
     standbyMotion: 'SYSTEM STANDBY',
     unexpectedErrorMessage: 'The request failed unexpectedly.',
@@ -233,7 +245,7 @@ export const magiTextConfig: MagiUiTextConfig = {
       baseUrlLabel: 'API URL',
       apiKeyLabel: 'API KEY',
       modelLabel: 'MODEL',
-      baseUrlPlaceholder: 'https://api.deepseek.com/v1',
+      baseUrlPlaceholder: 'https://api.deepseek.com',
       apiKeyPlaceholder: 'sk-...',
       modelPlaceholder: 'deepseek-chat',
       testButtonLabel: 'TEST LINK',

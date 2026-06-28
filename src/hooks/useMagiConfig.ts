@@ -9,7 +9,7 @@ export type MagiApiConfig = {
 const STORAGE_KEY = 'magi.api-config.v1';
 
 const defaultConfig: MagiApiConfig = {
-  baseUrl: 'https://api.deepseek.com/v1',
+  baseUrl: 'https://api.deepseek.com',
   apiKey: '',
   model: 'deepseek-chat',
 };

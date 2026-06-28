@@ -1,32 +1,110 @@
-# magi-test
+# MAGI Decision Terminal
 
-用react模仿图片做一个聊天界面，给我具体的代码
-这是图片的背景介绍：
-在《新世纪福音战士》（EVA）中，MAGI系统（MAGI System）是NERV组织所使用的核心超级计算机系统，也是整个故事中极具象征意义的关键设定。
-以下是关于MAGI系统的详细解析：
+A React + Vite demo that turns a single user question into a MAGI-style deliberation flow.
 
-1. 名称来源与寓意
-   宗教典故："MAGI"一词源自《圣经》，意为“东方三贤人”（或三博士）。传说中，这三位贤人在耶稣诞生时从东方前来朝拜并献上礼物。
-   对应关系：在EVA中，这一名称暗示了该系统由三台独立的超级计算机组成，它们如同三位贤人一样，通过各自的智慧共同做出决策。
-2. 系统构成：三台人格化计算机
-   MAGI并非单一的AI，而是由三台分别搭载了不同“人格”的超级计算机组成的分布式决策系统。这三台电脑是由开发者赤木直子博士将自己作为女性的三种不同侧面移植进去而创造的：
-   编号名称人格特质决策倾向1号机MELCHIOR (梅尔基奥尔)科学家的赤木直子基于逻辑、理性分析和科学数据进行判断2号机BALTHASAR (巴尔塔萨)母亲的赤木直子基于保护欲、伦理道德和对“孩子”（人类/律子）的关怀进行判断3号机CASPER (卡斯帕)女性的赤木直子基于个人情感、欲望以及作为女人的直觉进行判断3. 运作机制
-   多数决原则：当面临重大决策（如是否启动自爆程序、应对使徒入侵等）时，三台计算机会独立进行判断并投票。通常需要至少两台同意才能通过决议。
-   一票否决权：在某些极端关键的情况下（例如旧剧场版《Air/真心为你》中的NERV总部自爆），如果代表“女性/个人意志”的CASPER投出反对票，即便另外两台同意，决议也可能被搁置或否决。这体现了作品中“人性与情感最终凌驾于纯粹理性之上”的主题。
-4. 主要功能
-   NERV本部的中央管制与指挥系统。
-   EVA机体的启动、同步率监测与作战支援。
-   第3新东京市的市政管理与防御调度。
-   使徒分析与预测。
-   全球各地设有MAGI的复制品（如北京、柏林等地），用于辅助当地分部。
-5. 悲剧色彩与剧情意义
-   开发者的命运：赤木直子在完成MAGI系统的当天，因得知自己被碇源堂利用且感情被背叛，在绝望中自杀身亡。她将自己的灵魂碎片永远封印在了机器中。
-   母女传承：直子死后，其女赤木律子继承了MAGI的维护工作。律子在使用这套承载着母亲人格的系统时，始终处于复杂的情感纠葛之中。
-   人性的隐喻：MAGI系统虽然拥有超越人类的算力，但其核心却是人类的“执念”与“情感”。它不是冰冷的机器，而是赤木直子爱恨情仇的数字化身，这也是EVA探讨“人心”与“科技”关系的经典载体。
-   总结来说，MAGI系统是EVA世界观下技术与人性深度融合的象征，它既是NERV运转的大脑，也是一段被封存的、充满悲剧色彩的母爱与女性意识的纪念碑。
-   请以产品经理的角度出发设计，
-   每次对话三个人格都会进行回复，并最终合成一个回复，
-   回复由红黄绿来表示语言风格，红色为否定，黄色为中立，绿色为同意，
-   注意目前只是把界面做出来不用写ai的接入逻辑，
-   需要同时符合手机端以苹果17为例，电脑端以2k显示屏为例，
-   建议使用tailwind css
+Each request is evaluated by three personas:
+
+- `MELCHIOR`: logic and feasibility
+- `BALTHASAR`: ethics and protection
+- `CASPER`: instinct and uncertainty
+
+The three persona responses are then sent into a final synthesis step, producing one combined answer.
+
+## Features
+
+- OpenAI-compatible chat completion API support
+- Local model configuration for `API URL`, `API Key`, and `Model`
+- Three local persona prompts stored in markdown files
+- Persona voting states: `APPROVE`, `DENY`, `HOLD`
+- Final MAGI synthesis response
+- Desktop MAGI terminal layout
+- Separate mobile UI with navigation, trinity board, history, and model-link setup
+- Recent conversation context is included in model calls
+- Local browser storage for API configuration and resolved history
+
+## Tech Stack
+
+- React 19
+- TypeScript
+- Vite
+- Tailwind CSS
+
+## Getting Started
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Build for production:
+
+```bash
+npm run build
+```
+
+Preview the production build:
+
+```bash
+npm run preview
+```
+
+Run lint:
+
+```bash
+npm run lint
+```
+
+## Model Configuration
+
+The app expects an OpenAI-compatible chat completion endpoint.
+
+Example configuration:
+
+- `API URL`: `https://api.deepseek.com`
+- `Model`: `deepseek-chat`
+
+The API URL can be either:
+
+- a provider root ending in `/v1`
+- a full `/chat/completions` endpoint
+
+The app stores the model configuration in `localStorage`.
+
+## Project Structure
+
+```text
+src/
+|- components/
+|  |- magi/
+|  |  |- desktop/
+|  |  |- mobile/
+|  |  |- magiTextConfig.ts
+|  |  |- types.ts
+|- hooks/
+|  |- useMagiConfig.ts
+|- personas/
+|  |- balthasar.md
+|  |- casper.md
+|  |- melchior.md
+|  |- synthesis.md
+|- services/
+|  |- magiResolver.ts
+|  |- openaiCompatibleClient.ts
+|- MagiChatInterface.tsx
+```
+
+## Notes
+
+This is a frontend-only demo. API keys are stored and used directly in the browser, so this setup is suitable for local experiments and prototypes, not public production deployment.
+
+Local planning notes and reference images are intentionally ignored by git:
+
+- `plan/`
+- `my-static/`

@@ -64,9 +64,11 @@ const MagiChatInterface = () => {
   const timelineEndRef = useRef<HTMLDivElement | null>(null);
 
   const latestRound = rounds.at(-1);
-  const latestResolvedRound = [...rounds].reverse().find((round) => round.phase === 'resolved');
+  const latestResolvedRound = [...rounds]
+    .reverse()
+    .find((round) => round.phase === 'resolved' && round.deliberation);
 
-  const currentDeliberation = latestRound?.phase === 'resolved'
+  const currentDeliberation = latestRound?.phase === 'resolved' && latestRound.deliberation
     ? latestRound.deliberation
     : latestResolvedRound?.deliberation;
 
@@ -103,7 +105,33 @@ const MagiChatInterface = () => {
 
   const handleSend = async () => {
     const trimmed = inputValue.trim();
-    if (!trimmed || isDeliberating || !isConfigured) return;
+    if (!trimmed || isDeliberating) return;
+
+    const normalizedCommand = trimmed.toLowerCase();
+
+    if (normalizedCommand === magiTextConfig.commandMenu.newCommand) {
+      setRounds([]);
+      setInputValue('');
+      window.localStorage.removeItem(ROUND_STORAGE_KEY);
+      return;
+    }
+
+    if (normalizedCommand === magiTextConfig.commandMenu.helpCommand) {
+      const helpRound: Round = {
+        id: Date.now().toString(),
+        index: rounds.length + 1,
+        command: trimmed,
+        createdAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        phase: 'resolved',
+        synthesis: magiTextConfig.commandMenu.helpResponse,
+      };
+
+      setRounds((prev) => [...prev, helpRound]);
+      setInputValue('');
+      return;
+    }
+
+    if (!isConfigured) return;
 
     const roundId = Date.now().toString();
     const nextRoundIndex = rounds.length;
@@ -122,6 +150,7 @@ const MagiChatInterface = () => {
 
     try {
       const resolution = await resolveMagiDeliberation(trimmed, apiConfig, rounds);
+      const synthesisWithFooter = `${resolution.synthesis.trim()}\n\n${magiTextConfig.responseFooter}`;
 
       setRounds((prev) =>
         prev.map((round) =>
@@ -130,7 +159,7 @@ const MagiChatInterface = () => {
                 ...round,
                 phase: 'resolved',
                 deliberation: resolution.deliberation,
-                synthesis: resolution.synthesis,
+                synthesis: synthesisWithFooter,
                 errorMessage: undefined,
               }
             : round,

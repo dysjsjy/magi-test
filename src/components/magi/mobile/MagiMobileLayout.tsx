@@ -328,7 +328,7 @@ const MobileRoundCard = ({ round }: { round: Round }) => (
     {round.synthesis && (
       <div className="mt-3 rounded-sm border border-[#A8F1D9]/18 bg-[#A8F1D9]/[0.05] p-3">
         <p className="text-[10px] tracking-[0.22em] text-[#A8F1D9]/54">SYNTHESIS</p>
-        <p className="magi-title-font mt-2 text-sm leading-relaxed tracking-[0.04em] text-[#dffff4]">
+        <p className="magi-title-font mt-2 whitespace-pre-line text-sm leading-relaxed tracking-[0.04em] text-[#dffff4]">
           {round.synthesis}
         </p>
       </div>

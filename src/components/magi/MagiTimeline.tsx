@@ -159,7 +159,7 @@ export const MagiTimeline = ({
                   <p className="text-[10px] tracking-[0.24em] text-[#A8F1D9]/54 sm:text-xs">
                     {config.synthesisLabel}
                   </p>
-                  <p className="magi-title-font mt-2 text-sm leading-relaxed tracking-[0.04em] text-[#dffff4] sm:text-base">
+                  <p className="magi-title-font mt-2 whitespace-pre-line text-sm leading-relaxed tracking-[0.04em] text-[#dffff4] sm:text-base">
                     {round.synthesis}
                   </p>
                 </div>
