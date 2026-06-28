@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+:root {
+  --magi-bg: #000000;
+  --magi-panel: rgba(0, 0, 0, 0.92);
+  --magi-cyan: #a8f1d9;
+  --magi-orange: #ed8e54;
+  --magi-orange-deep: #d44922;
+  --magi-red: #e84c39;
+  --magi-title-font: "Bahnschrift Condensed", "Arial Narrow", "Agency FB", sans-serif;
+  --magi-mono-font: "Consolas", "Lucida Console", "SFMono-Regular", monospace;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--magi-bg);
+  color: #fff;
+  font-family: var(--magi-mono-font);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.magi-shell {
+  background:
+    linear-gradient(180deg, rgba(237, 142, 84, 0.04), transparent 16%),
+    linear-gradient(90deg, rgba(168, 241, 217, 0.03), transparent 18%, transparent 82%, rgba(237, 142, 84, 0.03)),
+    var(--magi-bg);
+}
+
+.magi-panel {
+  background:
+    linear-gradient(180deg, rgba(237, 142, 84, 0.02), transparent 18%),
+    var(--magi-panel);
+  box-shadow:
+    inset 0 0 0 1px rgba(168, 241, 217, 0.08),
+    0 24px 60px rgba(0, 0, 0, 0.32);
+}
+
+.magi-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 100% 4px;
+  mix-blend-mode: screen;
+  opacity: 0.12;
+}
+
+.magi-title-font {
+  font-family: var(--magi-title-font);
+  font-weight: 700;
+}
+
+.magi-glow-orange {
+  text-shadow:
+    0 0 10px rgba(237, 142, 84, 0.44),
+    0 0 24px rgba(212, 73, 34, 0.26);
+}
+
+.magi-glow-cyan {
+  text-shadow:
+    0 0 12px rgba(168, 241, 217, 0.48),
+    0 0 26px rgba(168, 241, 217, 0.26);
+}
+
+.magi-glow-red {
+  text-shadow:
+    0 0 12px rgba(232, 76, 57, 0.42),
+    0 0 26px rgba(232, 76, 57, 0.22);
+}
+
+.magi-pulse-cyan {
+  animation: magi-pulse-cyan 1.8s ease-in-out infinite;
+}
+
+.magi-pulse-amber {
+  animation: magi-pulse-amber 1.2s ease-in-out infinite;
+}
+
+.magi-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(168, 241, 217, 0.5) rgba(212, 73, 34, 0.08);
+}
+
+.magi-scrollbar::-webkit-scrollbar {
+  width: 10px;
+}
+
+.magi-scrollbar::-webkit-scrollbar-track {
+  background: rgba(212, 73, 34, 0.08);
+  border-left: 1px solid rgba(212, 73, 34, 0.16);
+}
+
+.magi-scrollbar::-webkit-scrollbar-thumb {
+  background:
+    linear-gradient(180deg, rgba(168, 241, 217, 0.72), rgba(111, 222, 190, 0.78));
+  border: 1px solid rgba(168, 241, 217, 0.45);
+  box-shadow:
+    inset 0 0 0 1px rgba(223, 252, 244, 0.12),
+    0 0 12px rgba(168, 241, 217, 0.18);
+}
+
+.magi-scrollbar::-webkit-scrollbar-thumb:hover {
+  background:
+    linear-gradient(180deg, rgba(168, 241, 217, 0.86), rgba(111, 222, 190, 0.9));
+}
+
+@keyframes magi-pulse-cyan {
+  0%,
+  100% {
+    opacity: 0.9;
+    filter: brightness(1);
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.12);
+  }
+}
+
+@keyframes magi-pulse-amber {
+  0%,
+  100% {
+    box-shadow: 0 0 0 rgba(237, 142, 84, 0);
+    opacity: 0.8;
+  }
+  50% {
+    box-shadow: 0 0 18px rgba(237, 142, 84, 0.42);
+    opacity: 1;
+  }
+}

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <filter id="orangeGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1.8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="cyanGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1.6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="64" height="64" fill="#000000" />
+
+  <rect
+    x="7"
+    y="6"
+    width="50"
+    height="14"
+    rx="2"
+    fill="none"
+    stroke="#ED8E54"
+    stroke-width="2.5"
+    filter="url(#orangeGlow)"
+  />
+
+  <path
+    d="M20 25 H44 V37 L38 43 H26 L20 37 Z"
+    fill="none"
+    stroke="#A8F1D9"
+    stroke-width="2.5"
+    filter="url(#cyanGlow)"
+  />
+
+  <path
+    d="M32 43 V47"
+    fill="none"
+    stroke="#A8F1D9"
+    stroke-width="2.5"
+    stroke-linecap="square"
+    filter="url(#cyanGlow)"
+  />
+
+  <path
+    d="M26 50 H18 M38 50 H46"
+    fill="none"
+    stroke="#A8F1D9"
+    stroke-width="2.5"
+    stroke-linecap="square"
+    filter="url(#cyanGlow)"
+  />
+
+  <path
+    d="M32 43 L24 50 M32 43 L40 50"
+    fill="none"
+    stroke="#A8F1D9"
+    stroke-width="2.5"
+    stroke-linecap="square"
+    filter="url(#cyanGlow)"
+  />
+
+  <path
+    d="M27 30 H37"
+    fill="none"
+    stroke="#A8F1D9"
+    stroke-width="2.5"
+    stroke-linecap="square"
+    filter="url(#cyanGlow)"
+  />
+</svg>
