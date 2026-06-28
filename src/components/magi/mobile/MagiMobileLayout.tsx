@@ -51,8 +51,8 @@ const MobileTopNav = ({
   phase: RoundPhase;
   roundCount: number;
 }) => (
-  <header className="h-[clamp(46px,7dvh,56px)] shrink-0 border-b border-[#A8F1D9]/14 px-3 py-2">
-    <nav className="grid h-full grid-cols-3 rounded-sm border border-[#A8F1D9]/14 bg-black/62 p-0.5">
+  <header className="box-border h-[clamp(46px,7dvh,56px)] w-full min-w-0 shrink-0 border-b border-[#A8F1D9]/14 px-3 py-2">
+    <nav className="grid h-full w-full min-w-0 grid-cols-3 rounded-sm border border-[#A8F1D9]/14 bg-black/62 p-0.5">
       {[
         { id: 'home' as const, label: 'MAGI MOBILE', value: 'HOME' },
         { id: 'model-link' as const, label: 'STATE', value: phase.toUpperCase() },
@@ -204,8 +204,8 @@ const MobileTrinityBoard = ({
   };
 
   return (
-    <section className="h-[clamp(154px,22dvh,190px)] shrink-0 px-3 pt-2">
-      <div className="relative h-full overflow-hidden rounded-sm border border-[#A8F1D9]/16 bg-black/78 p-2">
+    <section className="box-border h-[clamp(154px,22dvh,190px)] w-full min-w-0 shrink-0 px-3 pt-2">
+      <div className="relative h-full w-full min-w-0 overflow-hidden rounded-sm border border-[#A8F1D9]/16 bg-black/78 p-2">
         <div className="absolute inset-2 rounded-sm border border-[#A8F1D9]/10 bg-[linear-gradient(180deg,rgba(168,241,217,0.04),transparent_65%)]" />
         <svg
           className="pointer-events-none absolute inset-2 z-0 h-[calc(100%-1rem)] w-[calc(100%-1rem)]"
@@ -262,9 +262,9 @@ const MobilePersonaCard = ({
   const tone = getVoteTone(vote.vote);
 
   return (
-    <section className={`rounded-sm border p-3 ${tone.border} ${tone.fill}`}>
-      <div className="flex items-center justify-between gap-3">
-        <div>
+    <section className={`w-full min-w-0 rounded-sm border p-3 ${tone.border} ${tone.fill}`}>
+      <div className="flex min-w-0 items-center justify-between gap-3">
+        <div className="min-w-0">
           <p className="magi-title-font text-sm tracking-[0.08em] text-white">
             {personaMeta.displayName}
           </p>
@@ -276,15 +276,15 @@ const MobilePersonaCard = ({
           {vote.label}
         </span>
       </div>
-      <p className={`mt-3 text-sm leading-relaxed ${tone.text}`}>{text}</p>
+      <p className={`mt-3 break-words text-sm leading-relaxed ${tone.text}`}>{text}</p>
     </section>
   );
 };
 
 const MobileRoundCard = ({ round }: { round: Round }) => (
-  <article className="rounded-sm border border-[#A8F1D9]/14 bg-black/52 p-3">
-    <div className="flex items-start justify-between gap-3">
-      <div>
+  <article className="w-full min-w-0 overflow-hidden rounded-sm border border-[#A8F1D9]/14 bg-black/52 p-3">
+    <div className="flex min-w-0 items-start justify-between gap-3">
+      <div className="min-w-0">
         <p className="text-[10px] tracking-[0.24em] text-[#A8F1D9]/52">
           ROUND {String(round.index).padStart(2, '0')}
         </p>
@@ -292,11 +292,11 @@ const MobileRoundCard = ({ round }: { round: Round }) => (
           USER COMMAND
         </p>
       </div>
-      <span className="text-[10px] tracking-[0.22em] text-[#ED8E54]/56">{round.createdAt}</span>
+      <span className="shrink-0 text-[10px] tracking-[0.22em] text-[#ED8E54]/56">{round.createdAt}</span>
     </div>
 
-    <div className="mt-3 rounded-sm border border-[#D44922]/18 bg-[#D44922]/[0.05] p-3">
-      <p className="text-sm leading-relaxed text-[#ffd9c3]/84">{round.command}</p>
+    <div className="mt-3 min-w-0 rounded-sm border border-[#D44922]/18 bg-[#D44922]/[0.05] p-3">
+      <p className="break-words text-sm leading-relaxed text-[#ffd9c3]/84">{round.command}</p>
     </div>
 
     {round.phase === 'deliberating' && (
@@ -306,7 +306,7 @@ const MobileRoundCard = ({ round }: { round: Round }) => (
     )}
 
     {round.deliberation && (
-      <div className="mt-3 grid gap-2">
+      <div className="mt-3 grid w-full min-w-0 gap-2">
         <MobilePersonaCard
           personaName="balthasar"
           vote={round.deliberation.balthasar}
@@ -326,18 +326,18 @@ const MobileRoundCard = ({ round }: { round: Round }) => (
     )}
 
     {round.synthesis && (
-      <div className="mt-3 rounded-sm border border-[#A8F1D9]/18 bg-[#A8F1D9]/[0.05] p-3">
+      <div className="mt-3 min-w-0 rounded-sm border border-[#A8F1D9]/18 bg-[#A8F1D9]/[0.05] p-3">
         <p className="text-[10px] tracking-[0.22em] text-[#A8F1D9]/54">SYNTHESIS</p>
-        <p className="magi-title-font mt-2 whitespace-pre-line text-sm leading-relaxed tracking-[0.04em] text-[#dffff4]">
+        <p className="magi-title-font mt-2 whitespace-pre-line break-words text-sm leading-relaxed tracking-[0.04em] text-[#dffff4]">
           {round.synthesis}
         </p>
       </div>
     )}
 
     {round.phase === 'error' && round.errorMessage && (
-      <div className="mt-3 rounded-sm border border-[#E84C39]/24 bg-[#E84C39]/[0.08] p-3">
+      <div className="mt-3 min-w-0 rounded-sm border border-[#E84C39]/24 bg-[#E84C39]/[0.08] p-3">
         <p className="text-[10px] tracking-[0.22em] text-[#ffd0c8]/72">REQUEST FAILURE</p>
-        <p className="mt-2 text-sm leading-relaxed text-[#ffd0c8]">{round.errorMessage}</p>
+        <p className="mt-2 break-words text-sm leading-relaxed text-[#ffd0c8]">{round.errorMessage}</p>
       </div>
     )}
   </article>
@@ -350,10 +350,10 @@ const MobileHomeView = ({
   rounds: Round[];
   timelineEndRef: RefObject<HTMLDivElement | null>;
 }) => (
-  <div className="magi-scrollbar min-h-0 flex-1 overflow-y-auto px-3 py-3">
-    <div className="grid gap-3">
+  <div className="magi-scrollbar box-border min-h-0 w-full min-w-0 flex-1 overflow-y-auto px-3 py-3">
+    <div className="grid w-full min-w-0 gap-3">
       {rounds.length === 0 && (
-        <section className="rounded-sm border border-[#A8F1D9]/16 bg-[#A8F1D9]/[0.04] p-3">
+        <section className="w-full min-w-0 rounded-sm border border-[#A8F1D9]/16 bg-[#A8F1D9]/[0.04] p-3">
           <p className="magi-title-font text-base tracking-[0.08em] text-[#dffff4]">
             SYSTEM READY
           </p>
@@ -379,14 +379,14 @@ const MobileHistoryView = ({
   rounds: Round[];
   timelineEndRef: RefObject<HTMLDivElement | null>;
 }) => (
-  <div className="magi-scrollbar min-h-0 flex-1 overflow-y-auto px-3 py-3">
-    <div className="mb-3">
+  <div className="magi-scrollbar box-border min-h-0 w-full min-w-0 flex-1 overflow-y-auto px-3 py-3">
+    <div className="mb-3 w-full min-w-0">
       <p className="text-[10px] tracking-[0.24em] text-[#A8F1D9]/54">HISTORY</p>
       <p className="magi-title-font text-base tracking-[0.08em] text-[#dffff4]">ROUND ARCHIVE</p>
     </div>
-    <div className="grid gap-3">
+    <div className="grid w-full min-w-0 gap-3">
       {rounds.length === 0 && (
-        <section className="rounded-sm border border-[#A8F1D9]/16 bg-[#A8F1D9]/[0.04] p-3 text-sm text-white/68">
+        <section className="w-full min-w-0 rounded-sm border border-[#A8F1D9]/16 bg-[#A8F1D9]/[0.04] p-3 text-sm text-white/68">
           No rounds recorded yet.
         </section>
       )}
@@ -431,8 +431,8 @@ const MobileModelLinkView = ({
   };
 
   return (
-    <div className="magi-scrollbar min-h-0 flex-1 overflow-y-auto px-3 py-3">
-      <div className="rounded-sm border border-[#A8F1D9]/16 bg-black/52 p-4">
+    <div className="magi-scrollbar box-border min-h-0 w-full min-w-0 flex-1 overflow-y-auto px-3 py-3">
+      <div className="w-full min-w-0 rounded-sm border border-[#A8F1D9]/16 bg-black/52 p-4">
         <p className="text-[10px] tracking-[0.24em] text-[#A8F1D9]/54">MODEL LINK</p>
         <p className="magi-title-font mt-1 text-lg tracking-[0.08em] text-[#dffff4]">
           CONFIGURE AI PROVIDER
@@ -442,33 +442,33 @@ const MobileModelLinkView = ({
         </p>
 
         <div className="mt-4 grid gap-3">
-          <label className="grid gap-1">
+          <label className="grid min-w-0 gap-1">
             <span className="text-[10px] tracking-[0.22em] text-[#ED8E54]/58">API URL</span>
             <input
               type="text"
               value={config.baseUrl}
               onChange={(event) => onChange('baseUrl', event.target.value)}
-              className="border border-[#D44922]/24 bg-black/80 px-3 py-3 text-sm text-[#ffd9c3] outline-none"
+              className="w-full min-w-0 border border-[#D44922]/24 bg-black/80 px-3 py-3 text-sm text-[#ffd9c3] outline-none"
             />
           </label>
 
-          <label className="grid gap-1">
+          <label className="grid min-w-0 gap-1">
             <span className="text-[10px] tracking-[0.22em] text-[#ED8E54]/58">API KEY</span>
             <input
               type="password"
               value={config.apiKey}
               onChange={(event) => onChange('apiKey', event.target.value)}
-              className="border border-[#D44922]/24 bg-black/80 px-3 py-3 text-sm text-[#ffd9c3] outline-none"
+              className="w-full min-w-0 border border-[#D44922]/24 bg-black/80 px-3 py-3 text-sm text-[#ffd9c3] outline-none"
             />
           </label>
 
-          <label className="grid gap-1">
+          <label className="grid min-w-0 gap-1">
             <span className="text-[10px] tracking-[0.22em] text-[#ED8E54]/58">MODEL</span>
             <input
               type="text"
               value={config.model}
               onChange={(event) => onChange('model', event.target.value)}
-              className="border border-[#D44922]/24 bg-black/80 px-3 py-3 text-sm text-[#ffd9c3] outline-none"
+              className="w-full min-w-0 border border-[#D44922]/24 bg-black/80 px-3 py-3 text-sm text-[#ffd9c3] outline-none"
             />
           </label>
         </div>
@@ -525,15 +525,15 @@ const MobileComposer = ({
   disabled: boolean;
   isConfigured: boolean;
 }) => (
-  <div className="shrink-0 border-t border-[#A8F1D9]/14 px-3 py-2">
+  <div className="box-border w-full min-w-0 shrink-0 border-t border-[#A8F1D9]/14 px-3 py-2">
     <form
       onSubmit={(event) => {
         event.preventDefault();
         onSubmit();
       }}
-      className="grid grid-cols-[minmax(0,1fr)_92px] gap-2"
+      className="grid w-full min-w-0 grid-cols-[minmax(0,1fr)_92px] gap-2"
     >
-      <div className="rounded-sm border border-[#D44922]/24 bg-black/80 px-3 py-3">
+      <div className="min-w-0 rounded-sm border border-[#D44922]/24 bg-black/80 px-3 py-3">
         <input
           type="text"
           value={value}
@@ -600,9 +600,9 @@ export const MagiMobileLayout = ({
   };
 
   return (
-    <div className="magi-shell flex h-[100dvh] flex-col overflow-hidden text-white">
+    <div className="magi-shell flex h-[100dvh] w-full min-w-0 flex-col overflow-hidden text-white">
       <MagiSiteBadge />
-      <div className="relative mx-auto flex min-h-0 flex-1 max-w-[640px] flex-col border-x border-[#A8F1D9]/10 bg-black/88">
+      <div className="relative mx-auto box-border flex min-h-0 w-full min-w-0 max-w-[640px] flex-1 flex-col border-x border-[#A8F1D9]/10 bg-black/88">
         <MobileTopNav
           activeView={activeView}
           onNavigate={handleNavigate}
@@ -618,7 +618,7 @@ export const MagiMobileLayout = ({
               onSelectTarget={setDetailTarget}
             />
 
-            <div className="flex min-h-0 flex-1 flex-col">
+            <div className="flex min-h-0 w-full min-w-0 flex-1 flex-col">
               <MobileHomeView rounds={rounds} timelineEndRef={timelineEndRef} />
               <MobileComposer
                 value={inputValue}
