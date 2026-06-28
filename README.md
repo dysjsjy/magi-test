@@ -108,3 +108,7 @@ Local planning notes and reference images are intentionally ignored by git:
 
 - `plan/`
 - `my-static/`
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE).
